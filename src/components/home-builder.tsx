@@ -159,9 +159,10 @@ export function HomeBuilder() {
     unbindWheel.current = null;
     viewportRef.current = node;
     if (!node) return;
+    const viewport = node;
     function onWheel(event: WheelEvent) {
       event.preventDefault();
-      const rect = node.getBoundingClientRect();
+      const rect = viewport.getBoundingClientRect();
       const current = viewRef.current;
       const scale = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, current.scale * (event.deltaY < 0 ? 1.12 : 1 / 1.12)));
       const px = event.clientX - rect.left;
@@ -172,8 +173,8 @@ export function HomeBuilder() {
       viewRef.current = next;
       setView(next);
     }
-    node.addEventListener("wheel", onWheel, { passive: false });
-    unbindWheel.current = () => node.removeEventListener("wheel", onWheel);
+    viewport.addEventListener("wheel", onWheel, { passive: false });
+    unbindWheel.current = () => viewport.removeEventListener("wheel", onWheel);
   }, []);
 
   useEffect(() => {

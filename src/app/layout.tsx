@@ -10,6 +10,9 @@ import { ViewLabel } from "@/components/view-label";
 import { site } from "@/content/site";
 import "./globals.css";
 
+const siteHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
+const metadataBase = new URL(siteHost ? `https://${siteHost}` : "http://localhost:3000");
+
 const fraunces = Fraunces({
   subsets: ["latin"],
   display: "swap",
@@ -23,6 +26,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase,
   title: {
     default: site.fullName,
     template: `%s — ${site.name}`,

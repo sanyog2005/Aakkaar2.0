@@ -9,6 +9,7 @@ import { getLenis } from "@/lib/lenis";
 
 function isCurrent(href: string, pathname: string) {
   if (href === "/work") return pathname.startsWith("/work");
+  if (href === "/explore") return pathname.startsWith("/explore");
   return pathname === href;
 }
 
@@ -103,13 +104,13 @@ export function Nav() {
           </span>
           <span className="font-serif text-[1.7rem] leading-none tracking-[-0.03em]">{site.name}</span>
         </Link>
-        <nav ref={bar} className="relative hidden h-full items-center gap-6 lg:flex" aria-label="Primary">
+        <nav ref={bar} className="relative hidden h-full items-center gap-4 lg:flex" aria-label="Primary">
           {nav.map((item, index) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isCurrent(item.href, pathname) ? "page" : undefined}
-              className="text-[12px] tracking-[0.16em] uppercase"
+              className="text-[11px] tracking-[0.14em] uppercase"
             >
               <span className="mr-1.5 text-stone">0{index + 1}</span>
               {item.label}
