@@ -186,6 +186,7 @@ export const inquiryTypes = [...site.services.map((service) => service.title), "
 
 export const nav = [
   { href: "/", label: "Home" },
+  { href: "/explore", label: "Explore" },
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
   { href: "/approach", label: "Approach" },
