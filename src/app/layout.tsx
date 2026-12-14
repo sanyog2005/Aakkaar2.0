@@ -7,11 +7,10 @@ import { Nav } from "@/components/nav";
 import { SectionElevation } from "@/components/section-elevation";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { ViewLabel } from "@/components/view-label";
+import { SiteJsonLd } from "@/components/site-jsonld";
 import { site } from "@/content/site";
+import { siteOrigin } from "@/lib/seo";
 import "./globals.css";
-
-const siteHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
-const metadataBase = new URL(siteHost ? `https://${siteHost}` : "http://localhost:3000");
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -26,17 +25,32 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  metadataBase,
+  metadataBase: new URL(siteOrigin()),
   title: {
-    default: site.fullName,
+    default: `${site.fullName} — Architecture and home construction in Delhi`,
     template: `%s — ${site.name}`,
   },
   description: site.description,
+  applicationName: site.fullName,
+  authors: [{ name: site.fullName, url: siteOrigin() }],
+  creator: site.fullName,
+  category: "architecture",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   openGraph: {
-    siteName: site.name,
+    siteName: site.fullName,
     locale: "en_IN",
     type: "website",
     description: site.description,
+    images: [{ url: site.hero.src, alt: site.hero.alt }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    description: site.description,
+    images: [site.hero.src],
   },
 };
 
@@ -44,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${fraunces.variable} ${outfit.variable} h-full`} suppressHydrationWarning>
       <body className="min-h-full bg-paper font-sans text-ink antialiased">
+        <SiteJsonLd />
         <Script id="aakar-intro-flag" strategy="beforeInteractive">
           {`try{var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var seen=sessionStorage.getItem("aakar-intro-seen")==="1";if(!reduce&&!seen)document.documentElement.dataset.intro="pending";}catch(e){}`}
         </Script>

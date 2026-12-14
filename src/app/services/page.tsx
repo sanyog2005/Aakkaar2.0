@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: site.servicesPage.lede,
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Architecture, interiors, and structural engineering",
+  description: `${site.servicesPage.lede} Homes in New Delhi, including Rohini.`,
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

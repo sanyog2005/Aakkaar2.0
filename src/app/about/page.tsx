@@ -5,11 +5,13 @@ import { PageHeader } from "@/components/page-header";
 import { PracticePlan } from "@/components/practice-plan";
 import { SiteImage } from "@/components/site-image";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About the Delhi studio",
   description: site.about.lede,
-};
+  path: "/about",
+});
 
 function textFor(title: string) {
   return site.services.find((service) => service.title === title)?.text ?? "";

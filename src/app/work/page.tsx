@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { WorkIndex } from "@/components/work-index";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Work",
+export const metadata: Metadata = pageMetadata({
+  title: "Homes in Delhi",
   description: "Residences in Moti Nagar, Sainik Vihar, and Pitampura, and an apartment at Starlight. New Delhi, 2023–2024.",
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (

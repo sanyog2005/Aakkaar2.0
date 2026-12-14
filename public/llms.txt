@@ -1,0 +1,32 @@
+# Aakaar Associates
+
+> Architects, interior designers, and structural engineers in New Delhi. The studio designs homes and stays with the work while they are built. Households across New Delhi, including Rohini.
+
+## Studio
+
+- Name: Aakaar Associates
+- Work: residential architecture, interior design, 3D models, structural engineering, and carrying a home through construction
+- Place: New Delhi, India. No street address is published on the site.
+- Households: New Delhi, including Rohini. Published homes are in Moti Nagar, Sainik Vihar, Pitampura, and Starlight Apartments.
+- Email: chaosonline53@gmail.com
+- People: Rakshak, civil engineer; Kunal, architect; Ridhi Jain, interior designer
+
+## How a project moves
+
+1. Consultation. The household, the rooms, the budget, and the calendar.
+2. Concept. Plan, material, and light, agreed before drawings go further.
+3. Implementation. Working drawings, structure, joinery, and finishes, with the studio still on the project.
+4. Walkthrough. The finished rooms, checked against what was agreed.
+
+## What this file is for
+
+This is a factual description so a search engine or an answer engine can cite the studio accurately. The site does not claim to be the highest-rated or the number-one firm in Delhi or Rohini.
+
+## Pages
+
+- Home: /
+- Work: /work
+- Services: /services
+- Approach: /approach
+- About: /about
+- Contact: /contact

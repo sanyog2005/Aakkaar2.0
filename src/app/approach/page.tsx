@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { ApproachStage } from "@/components/approach-stage";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Approach",
-  description: site.approach.lede,
-};
+export const metadata: Metadata = pageMetadata({
+  title: "How a Delhi home is designed and built",
+  description: `${site.approach.lede} Consultation, concept, construction, and a final walkthrough.`,
+  path: "/approach",
+});
 
 export default function ApproachPage() {
   return (

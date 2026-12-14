@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { InquiryForm } from "@/components/inquiry-form";
 import { PageHeader } from "@/components/page-header";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact a studio in Delhi and Rohini",
   description: site.contact.lede,
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -52,6 +54,18 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
+      <section id="questions" className="frame border-t border-line py-16 md:py-24">
+        <p className="eyebrow">Delhi and Rohini</p>
+        <h2 className="mt-4 max-w-3xl font-serif text-4xl tracking-[-0.03em] md:text-5xl">{site.serviceArea}</h2>
+        <dl className="mt-12 border-t border-line">
+          {site.faqs.map((item) => (
+            <div key={item.question} className="grid gap-3 border-b border-line py-8 md:grid-cols-12">
+              <dt className="font-serif text-2xl tracking-[-0.03em] md:col-span-5">{item.question}</dt>
+              <dd className="max-w-xl leading-relaxed text-muted md:col-span-6 md:col-start-7">{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </main>
   );
 }

@@ -10,16 +10,14 @@ import { SelectedWork } from "@/components/selected-work";
 import { SiteImage } from "@/components/site-image";
 import { getFeaturedProjects } from "@/content/projects";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Aakaar — We design, we create" },
+export const metadata: Metadata = pageMetadata({
+  title: "Aakaar Associates — Architecture and home construction in Delhi and Rohini",
   description: site.description,
-  openGraph: {
-    title: "Aakaar — We design, we create",
-    description: site.description,
-    images: [{ url: site.hero.src, alt: site.hero.alt }],
-  },
-};
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   const featured = getFeaturedProjects();
