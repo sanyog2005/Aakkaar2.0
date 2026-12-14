@@ -554,4 +554,107 @@ html[data-intro="pending"] .page-wipe {
   .selected-motion [data-panel] {
     transition: none;
   }
+
+  .approach-run {
+    height: auto !important;
+  }
+
+  .approach-sticky {
+    position: static;
+    height: auto;
+    display: block;
+  }
+
+  .approach-chapter {
+    position: relative !important;
+    opacity: 1 !important;
+    transform: none !important;
+    inset: auto !important;
+  }
+
+  .approach-canvas,
+  .approach-loader {
+    display: none !important;
+  }
+}
+
+.approach-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.approach-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  background: var(--paper);
+  transform: translateY(0);
+  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.approach-loader.is-done {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.approach-run {
+  height: 320vh;
+}
+
+.approach-sticky {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100svh - var(--nav-h));
+}
+
+.approach-chapter {
+  position: absolute;
+  inset: 0;
+}
+
+.is-webgl [data-stage],
+.is-webgl [data-shot] {
+  background: transparent;
+}
+
+.is-webgl [data-stage] img,
+.is-webgl [data-shot] img {
+  opacity: 0;
+}
+
+@media (min-width: 1024px) {
+  .approach-run {
+    height: 460vh;
+  }
+}
+
+@media (max-width: 1023px) {
+  .approach-run {
+    height: auto;
+  }
+
+  .approach-sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+  }
+
+  .approach-chapter {
+    position: relative !important;
+    inset: auto !important;
+    opacity: 1 !important;
+    transform: none !important;
+    margin-top: 2.75rem;
+  }
+
+  .approach-chapter:first-child {
+    margin-top: 0;
+  }
+
+  .approach-progress {
+    display: none;
+  }
 }
