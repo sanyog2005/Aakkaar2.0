@@ -7,7 +7,7 @@ export const site = {
   fullName: "Aakaar Associates",
   year: "2026",
   description:
-    "Aakaar Associates is a studio in New Delhi. Architects, interior designers, and structural engineers.",
+    "Aakaar Associates is an architecture studio in New Delhi. The practice designs homes, models them, and stays with the construction: interiors, structure, and the finished rooms. Households across Delhi, including Rohini.",
   disciplines: "Architects, interior designers, and structural engineers",
   location: "New Delhi",
   email: "chaosonline53@gmail.com",
@@ -38,7 +38,7 @@ export const site = {
   ],
   studioNote: {
     title: "A studio for homes that should be beautiful and usable.",
-    text: "Aakaar Associates works in New Delhi as architects, interior designers, and structural engineers. The practice takes on full home plans and shorter consultations, so a household can begin at the scale that fits.",
+    text: "Aakaar Associates works in New Delhi as architects, interior designers, and structural engineers. The practice takes on full home plans and shorter consultations, so a household can begin at the scale that fits. The studio works with households across the city, including Rohini.",
     image: {
       src: "/projects/covers/starlight.jpg",
       alt: "A living room at Starlight Apartments, with cream sofas, a brass lamp, and a wall of dark timber shelves",
@@ -46,7 +46,7 @@ export const site = {
   },
   about: {
     lines: ["Architects, interior", "designers, engineers."],
-    lede: "Aakaar Associates designs, models, and builds out homes in New Delhi.",
+    lede: "Aakaar Associates designs, models, and builds out homes in New Delhi, including Rohini.",
     paragraphs: [
       "Great design should be within reach. The studio offers a full home plan or a simple consultation, depending on what the household needs. The aim is a room that is beautiful and functional, and a process that respects the budget.",
       "The work sits across interior design, three-dimensional models, structural engineering, and the drawings that explain a project. Projects on this site are residences in Moti Nagar, Sainik Vihar, Pitampura, and Starlight Apartments.",
@@ -178,8 +178,32 @@ export const site = {
   },
   contact: {
     lines: ["Begin a", "conversation."],
-    lede: "Write with the rooms you have, what you hope to change, and whether you need a consultation or a full interior. The studio is in New Delhi.",
+    lede: "Write with the rooms you have, what you hope to change, and whether you need a consultation or a full interior. The studio works with households across New Delhi, including Rohini.",
   },
+  serviceArea:
+    "The studio works with households across New Delhi, including Rohini. Published homes are in Moti Nagar, Sainik Vihar, Pitampura, and Starlight Apartments.",
+  faqs: [
+    {
+      question: "Does Aakaar Associates take projects in Rohini, Delhi?",
+      answer:
+        "Yes. The studio works with households across New Delhi, including Rohini. Architecture, interiors, and structural engineering stay in one practice, from the first conversation through the work on site.",
+    },
+    {
+      question: "Is Aakaar Associates a construction firm?",
+      answer:
+        "Aakaar Associates is an architecture studio that also stays while a home is built. The work covers the plan, the model, the structure, the joinery, and the finishes. A household looking for a firm in Delhi or Rohini can begin with a consultation or a full interior.",
+    },
+    {
+      question: "What is included when a home is built with the studio?",
+      answer:
+        "A project can be a short consultation or a full interior. The full path runs from the first conversation, through concept and working drawings, into construction, and ends with a walk through the finished rooms.",
+    },
+    {
+      question: "Where are the published homes?",
+      answer:
+        "The homes on this site are in Moti Nagar, Sainik Vihar, Pitampura, and Starlight Apartments, all in New Delhi.",
+    },
+  ],
 } as const;
 
 export const inquiryTypes = [...site.services.map((service) => service.title), "Not sure yet"] as const;

@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { ImageReveal } from "@/components/image-reveal";
 import { SiteImage } from "@/components/site-image";
 import { getNextProject, getProject, projects, type Project } from "@/content/projects";
+import { pageMetadata } from "@/lib/seo";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -18,15 +19,12 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return { title: "Project" };
-  return {
-    title: project.title,
+  return pageMetadata({
+    title: `${project.title}, ${project.location}`,
     description: project.summary,
-    openGraph: {
-      title: project.title,
-      description: project.summary,
-      images: [{ url: project.images[0].src, alt: project.images[0].alt }],
-    },
-  };
+    path: `/work/${project.slug}`,
+    image: { url: project.images[0].src, alt: project.images[0].alt },
+  });
 }
 
 export default function ProjectPage({ params }: ProjectPageProps) {
